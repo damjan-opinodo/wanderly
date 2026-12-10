@@ -584,7 +584,7 @@ body.pre .wrap{padding-bottom:40px}
 .hv .scene{margin:0}
 .hv .fl{position:absolute;z-index:6;display:inline-flex;align-items:center;gap:5px;background:#fff;border:2.5px solid var(--ink);border-radius:99px;padding:3px 11px 3px 5px;font:600 14px var(--disp);box-shadow:0 3px 0 var(--ink);animation:flo 3.6s ease-in-out infinite;pointer-events:none}
 .hv .fl svg{width:22px;height:22px}
-.hv .f1{left:5%;top:8%}.hv .f2{right:5%;top:30%;animation-delay:-1.2s}.hv .f3{left:8%;bottom:20%;animation-delay:-2.4s}
+.hv .f1{left:5%;top:25%}.hv .f2{right:5%;top:30%;animation-delay:-1.2s}.hv .f3{left:8%;bottom:20%;animation-delay:-2.4s}
 @keyframes flo{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media(prefers-reduced-motion:reduce){.hv .fl{animation:none}}
 .steps{display:grid;gap:12px}
@@ -698,7 +698,9 @@ input:focus-visible,select:focus-visible{outline:3px solid rgba(76,155,234,.55);
 .band{display:grid;gap:16px;align-items:center;padding:24px 22px}
 @media(min-width:760px){.band{grid-template-columns:minmax(0,1fr) auto;gap:28px;padding:26px 30px}}
 .band h2{margin:0 0 8px}.band p{margin:0 0 8px;line-height:1.5;max-width:62ch}.band p:last-child{margin-bottom:0}
-.band .bb2{text-align:center}.band h2:last-child{margin-bottom:0}.minis+.band{margin-top:14px}
+.band .bb2{text-align:center}.band h2:last-child{margin-bottom:0}.minis+.band{margin-top:14px}.fin h2{white-space:nowrap}
+@media(max-width:560px){.trust{flex-direction:column;gap:6px;margin-bottom:16px}.hero .cta .btn{width:100%}.fin{text-align:center;padding:22px 14px}.fin h2{font-size:clamp(16px,5.2vw,24px)}}
+@media(max-width:359px){.fin h2{white-space:normal}}
 body.pre .brand .tg,body.wel .brand .tg{display:none}
 body.pre .brand{padding-bottom:6px}
 .er3{text-align:left}.er3 .ei{width:40px;height:40px;margin-bottom:6px}.er3 .ei svg{width:100%;height:100%}.er3 h3{margin:0 0 4px}.er3 p{margin:0;line-height:1.45}
@@ -3288,7 +3290,7 @@ function brandBar(){
 /* the welcome page: what this is, in the first screen, with the reward spelled out */
 function viewWelcome(){
   const made=!!S.made,go=made?'Back to my game':S.acct?'Finish my character':'Start playing, it\'s free',go2=made?'Back to my game':S.acct?'Finish my character':'Take my first walk';
-  const scene=sceneHTML({tod:'afternoon',wx:'clear',look:S.look,lvl:3,spots:[null,null,null],visitors:[],letter:false,name:'',mood:'cheer',label:'A preview of your home',tag:'Your home · tap me'});
+  const scene=sceneHTML({tod:'afternoon',wx:'clear',look:S.look,lvl:3,spots:[null,null,null],visitors:[],letter:false,name:'',mood:'cheer',label:'A preview of your home',tag:''});
   const earnRow=(ic,t,d)=>'<div class="er"><div class="ei">'+ic+'</div><div><b>'+t+'</b><div class="note">'+d+'</div></div></div>';
   const band=(cls,h,ps,btn)=>'<section class="sec"><div class="card pad band '+cls+'"><div class="bt2"><h2>'+h+'</h2>'+ps.map(p=>'<p>'+p+'</p>').join('')+'</div><div class="bb2">'+btn+'</div></div></section>';
   const mini=(t,d,c)=>'<div class="card pad mini '+c+'"><h3>'+t+'</h3><p class="note" style="margin:0">'+d+'</p></div>';
