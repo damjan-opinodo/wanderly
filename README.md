@@ -1,6 +1,6 @@
 # Wanderly
 
-A cosy browser walking game, built for the Opinodo Build Challenge (December 2026).
+A cozy browser walking game, built for the Opinodo Build Challenge (December 2026).
 
 - One file: `index.html`. All art is drawn in code. No build step, no server, no database.
 - Progress is saved in the visitor's own browser (localStorage). Nothing is sent anywhere.
