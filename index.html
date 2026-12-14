@@ -270,8 +270,9 @@ details.q div{padding:10px 14px 14px}
 /* nav: 7 tabs, nicer fit on phones */
 @media(max-width:560px){.nav{gap:0;padding-left:4px;padding-right:4px}.nav a{font-size:10px;padding:5px 0;gap:1px;letter-spacing:-.01em}.nav a svg{width:23px;height:23px}}
 .nav a.lockd{opacity:.5}
-.nav .nsep{flex:none;width:2px;align-self:stretch;margin:8px 1px;border-radius:2px;background:#E6D6DC}
-@media(min-width:760px){.nav .nsep{flex:1;width:auto;background:none;margin:0}.nav .nsep~a{font-size:14px;padding:8px 12px;color:var(--ink2)}.nav .nsep~a[aria-current=page]{color:var(--ink)}}
+.nav .nsep{display:none}
+@media(min-width:760px){.nav a{flex:1 1 0;min-width:0;justify-content:center;padding:8px 4px;white-space:nowrap}}
+@media(min-width:760px) and (max-width:1120px){.nav a{font-size:13px;gap:5px}.nav a svg{width:18px;height:18px}}
 .nav a{position:relative}
 .nav a.ping::after{content:'';position:absolute;top:2px;right:calc(50% - 20px);width:12px;height:12px;border-radius:50%;background:#FF5C7A;border:2px solid #fff;animation:pulse 1.2s ease-in-out infinite}
 @media(min-width:760px){.nav a.ping::after{right:8px;top:6px}}
@@ -1789,7 +1790,7 @@ function hud(){
   $$('#hud [data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='me')S.mtab=b.dataset.tab;else S.tab=b.dataset.tab||S.tab;save();if(location.hash==='#'+g)render();else location.hash='#'+g});
   $('#dtog').onclick=()=>{const d=$('#demo');d.hidden=!d.hidden;if(!d.hidden)demoPanel()};bindSndBtn();
 }
-const NAV=[['home','Dashboard'],['map','Map'],['games','Games'],['house','House'],0,['friends','Friends'],['tama','Tama'],['story','Story'],['trade','Trade']];
+const NAV=[['home','Dashboard'],['map','Map'],['games','Games'],['house','House'],['friends','Friends'],['tama','Tama'],['story','Story'],['trade','Trade']];
 function navHTML(r){const g=GAME_ROUTES.includes(r)?'games':r==='visit'?'home':(r==='me'||r==='privacy'||r==='terms'||r==='cookies')?'':r;
   $('#nav').innerHTML=NAV.map(n=>{if(!n)return'<span class="nsep" aria-hidden="true"></span>';const lk=away()&&(n[0]==='games'||n[0]==='house');return'<a href="#'+n[0]+'"'+(n[0]===g?' aria-current="page"':'')+(lk?' class="lockd"':'')+'>'+NAVIC[n[0]]+n[1]+'</a>'}).join('')}
 function footHTML(){
